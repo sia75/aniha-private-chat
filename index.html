@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f7c9dc">
+  <title>Aniha — Private Chat</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <main class="shell">
+    <section id="loginView" class="login-card">
+      <div class="brand-mark">a</div>
+      <p class="eyebrow">A PRIVATE PLACE FOR TWO</p>
+      <h1>Aniha</h1>
+      <p class="muted">Just you, me, and our little corner of the internet.</p>
+      <form id="loginForm">
+        <label for="secretCode">Our shared secret code</label>
+        <input id="secretCode" type="password" autocomplete="current-password" placeholder="Enter your secret code" required>
+        <button class="primary-btn" type="submit">Enter our chat <span>♡</span></button>
+        <p id="loginError" class="error" aria-live="polite"></p>
+      </form>
+      <p class="tiny-note">Private access • Two people • One shared space</p>
+    </section>
+
+    <section id="chatView" class="chat-card hidden">
+      <header class="topbar">
+        <div class="brand-row">
+          <div class="brand-mark small">a</div>
+          <div><h2>Aniha</h2><p id="presenceText" class="presence"><i></i> Connecting…</p></div>
+        </div>
+        <div class="header-actions">
+          <button id="themeBtn" class="icon-btn" title="Toggle dark mode" aria-label="Toggle dark mode">☾</button>
+          <button id="logoutBtn" class="icon-btn" title="Lock chat" aria-label="Lock chat">↪</button>
+        </div>
+      </header>
+
+      <div class="identity-strip">
+        <span>Chatting as</span>
+        <select id="displayName" aria-label="Choose your name">
+          <option value="Anik">Anik</option>
+          <option value="Maliha">Maliha</option>
+        </select>
+        <span class="identity-hint">Change this on your own device</span>
+      </div>
+
+      <div id="messages" class="messages" aria-live="polite">
+        <div id="emptyState" class="empty-state"><div>♡</div><h3>Your story starts here</h3><p>Send the first message.</p></div>
+      </div>
+      <div id="typingText" class="typing-text"></div>
+      <div id="replyPreview" class="reply-preview hidden"></div>
+      <form id="messageForm" class="composer">
+        <button type="button" id="emojiBtn" class="emoji-btn" title="Add emoji">☺</button>
+        <textarea id="messageInput" rows="1" maxlength="4000" placeholder="Write something sweet…" aria-label="Message"></textarea>
+        <button type="submit" class="send-btn" aria-label="Send message">➤</button>
+      </form>
+      <div class="footer-note">A little space that belongs to us <span>♥</span></div>
+    </section>
+  </main>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
