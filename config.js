@@ -5,5 +5,5 @@ window.ANIHA_CONFIG = {
   SUPABASE_ANON_KEY: "https://sbtrsjnuxopqrtnbxceb.supabase.co",
   // This email is the shared account's Supabase Auth username.
   // Create this user once in Supabase Dashboard; do not put its password here.
-  SHARED_LOGIN_EMAIL: "72pb9cryyt@privaterelay.appleid.com"
+  SHARED_LOGIN_EMAIL: "saidulanik75@gmail.com"
 };
